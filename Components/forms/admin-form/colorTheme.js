@@ -1,5 +1,4 @@
 // colorSchema.js
-import { loadTeamnames, saveTeamnames } from "../../../js/loader/role-loader.js";
 
 const colorCustomTheme = {
     roles: {
@@ -96,27 +95,201 @@ export async function initRoleColorTab(api) {
 }
 
 function initTabs() {
-    const tabButtons = document.querySelectorAll('.tab-header');
-    const tabContents = document.querySelectorAll('.tab-content');
+    const tabButtons = document.querySelectorAll('.tab-header, .color-tab');
+    const tabContents = document.querySelectorAll('.tab-content, .color-tab-content');
 
     tabButtons.forEach(button => {
         button.addEventListener('click', () => {
             const targetTab = button.dataset.tab; // roles / calendar / app
 
-            // Remove "active" from all buttons
             tabButtons.forEach(btn => btn.classList.remove('active'));
-
-            // Add "active" to clicked button
             button.classList.add('active');
 
-            // Hide all tab contents
             tabContents.forEach(content => content.classList.remove('active'));
 
-            // Show the clicked tab content
-            const activeContent = document.getElementById(`tab-${targetTab}`);
+            const tabId = targetTab === 'weekdays' ? 'weekdays' : targetTab;
+            const activeContent = document.getElementById(`tab-${tabId}`);
             if (activeContent) activeContent.classList.add('active');
         });
     });
+}
+
+function initCustomThemeUI(theme) {
+    const groups = document.querySelectorAll('.color-picker-group[id$="-picker"]');
+
+    groups.forEach(group => {
+        const key = group.id.slice(0, -'-picker'.length);
+        const section = key.startsWith('team-')
+            ? 'roles'
+            : ['weekday-bg', 'weekend-bg', 'today-bg', 'holiday-bg'].includes(key)
+                ? 'calendar'
+                : 'app';
+        const storedColor = theme?.[section]?.[key];
+        const variable = `--${key}`;
+        const currentColor = storedColor ||
+            getComputedStyle(document.documentElement).getPropertyValue(variable).trim() ||
+            group.querySelector('.color-hex-input')?.value;
+        const hexInput = group.querySelector('.color-hex-input');
+        const hueSlider = group.querySelector('.hue-slider');
+        const saturationSlider = group.querySelector('.saturation-slider');
+        const lightnessSlider = group.querySelector('.lightness-slider');
+        const preview = group.querySelector('.color-preview');
+        const sliders = [hueSlider, saturationSlider, lightnessSlider];
+
+        if (!hexInput || sliders.some(slider => !slider) || !preview) {
+            return;
+        }
+
+        const updateColor = color => {
+            const rgb = parseCssColor(color);
+            if (!rgb) return false;
+
+            const normalizedHex = rgbToCssHex(rgb);
+            const hsl = rgbToHsl(rgb);
+            hexInput.value = normalizedHex;
+            hueSlider.value = Math.round(hsl.h);
+            saturationSlider.value = Math.round(hsl.s * 100);
+            lightnessSlider.value = Math.round(hsl.l * 100);
+            updateSliderLabels(group);
+            preview.style.backgroundColor = normalizedHex;
+            document.documentElement.style.setProperty(variable, normalizedHex);
+            return true;
+        };
+
+        updateColor(currentColor);
+
+        [hueSlider, saturationSlider, lightnessSlider].forEach(slider => {
+            slider.addEventListener('input', () => {
+                updateColor(hslToCssHex(
+                    Number(hueSlider.value),
+                    Number(saturationSlider.value) / 100,
+                    Number(lightnessSlider.value) / 100
+                ));
+            });
+        });
+
+        hexInput.addEventListener('change', () => {
+            if (!updateColor(hexInput.value.trim())) {
+                updateColor(hexInput.defaultValue);
+            }
+        });
+    });
+
+    initTabs();
+
+    const saveButton = document.getElementById('save-custom-theme');
+    saveButton?.addEventListener('click', () => {
+        saveCustomTheme().catch(error => {
+            console.error('Failed to save custom theme:', error);
+        });
+    });
+
+    window.switchTab = tab => {
+        document.querySelectorAll('.color-tab').forEach(button => {
+            button.classList.toggle('active', button.dataset.tab === tab);
+        });
+
+        document.querySelectorAll('.color-tab-content').forEach(content => {
+            content.classList.toggle('active', content.id === `tab-${tab}`);
+        });
+    };
+
+    window.resetToDefault = () => {
+        groups.forEach(group => {
+            const key = group.id.slice(0, -'-picker'.length);
+            document.documentElement.style.removeProperty(`--${key}`);
+            const defaultColor = getComputedStyle(document.documentElement)
+                .getPropertyValue(`--${key}`)
+                .trim() || group.querySelector('.color-hex-input')?.defaultValue;
+            const input = group.querySelector('.color-hex-input');
+            if (input && defaultColor) {
+                input.value = defaultColor;
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            document.documentElement.style.removeProperty(`--${key}`);
+        });
+    };
+}
+
+function collectPickerColors() {
+    const theme = { roles: {}, calendar: {}, app: {} };
+
+    document.querySelectorAll('.color-picker-group[id$="-picker"]').forEach(group => {
+        const key = group.id.slice(0, -'-picker'.length);
+        const color = group.querySelector('.color-hex-input')?.value.trim();
+        if (!color || !parseCssColor(color)) return;
+
+        const section = key.startsWith('team-')
+            ? 'roles'
+            : ['weekday-bg', 'weekend-bg', 'today-bg', 'holiday-bg'].includes(key)
+                ? 'calendar'
+                : 'app';
+        theme[section][key] = rgbToCssHex(parseCssColor(color));
+    });
+
+    return theme;
+}
+
+function updateSliderLabels(group) {
+    const sliders = [
+        group.querySelector('.hue-slider'),
+        group.querySelector('.saturation-slider'),
+        group.querySelector('.lightness-slider')
+    ];
+
+    sliders.forEach((slider, index) => {
+        const output = slider?.parentElement?.querySelector('.slider-value');
+        if (!output) return;
+        output.textContent = `${slider.value}${index === 0 ? '°' : '%'}`;
+    });
+}
+
+function rgbToHsl({ r, g, b }) {
+    r /= 255;
+    g /= 255;
+    b /= 255;
+
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const delta = max - min;
+    const lightness = (max + min) / 2;
+    let hue = 0;
+    let saturation = 0;
+
+    if (delta !== 0) {
+        saturation = delta / (1 - Math.abs(2 * lightness - 1));
+        if (max === r) hue = ((g - b) / delta) % 6;
+        else if (max === g) hue = (b - r) / delta + 2;
+        else hue = (r - g) / delta + 4;
+        hue *= 60;
+        if (hue < 0) hue += 360;
+    }
+
+    return { h: hue, s: saturation, l: lightness };
+}
+
+function hslToCssHex(hue, saturation, lightness) {
+    const chroma = (1 - Math.abs(2 * lightness - 1)) * saturation;
+    const segment = hue / 60;
+    const secondary = chroma * (1 - Math.abs(segment % 2 - 1));
+    const offset = lightness - chroma / 2;
+    let rgb;
+
+    if (segment < 1) rgb = [chroma, secondary, 0];
+    else if (segment < 2) rgb = [secondary, chroma, 0];
+    else if (segment < 3) rgb = [0, chroma, secondary];
+    else if (segment < 4) rgb = [0, secondary, chroma];
+    else if (segment < 5) rgb = [secondary, 0, chroma];
+    else rgb = [chroma, 0, secondary];
+
+    return `#${rgb.map(value => Math.round((value + offset) * 255)
+        .toString(16).padStart(2, '0')).join('')}`;
+}
+
+function rgbToCssHex({ r, g, b }) {
+    return `#${[r, g, b].map(value =>
+        Math.round(value).toString(16).padStart(2, '0')
+    ).join('')}`;
 }
 
 
@@ -129,58 +302,22 @@ function normalizeHex(color) {
 }
 
 // In colorTheme.js - Speicher-Logik
+const CUSTOM_THEME_KEY = 'customColorTheme';
+
 async function saveCustomTheme() {
-    // Aktuelle Farben aus den Pickern sammeln
-    const theme = {
-        roles: {
-            'team-blue': getPickerColor('team-blue'),
-            'team-green': getPickerColor('team-green'),
-            'team-yellow': getPickerColor('team-yellow'),
-            'team-red': getPickerColor('team-red'),
-            'team-purple': getPickerColor('team-purple'),
-            'team-orange': getPickerColor('team-orange'),
-            'team-cyan': getPickerColor('team-cyan'),
-            'team-pink': getPickerColor('team-pink'),
-            'team-brown': getPickerColor('team-brown'),
-            'team-grey': getPickerColor('team-grey')
-        },
-        calendar: {
-            'weekday-bg': getPickerColor('weekday-bg'),
-            'weekend-bg': getPickerColor('weekend-bg'),
-            'today-bg': getPickerColor('today-bg'),
-            'selected-bg': getPickerColor('selected-bg'),
-            'holiday-bg': getPickerColor('holiday-bg'),
-            'birthday-bg': getPickerColor('birthday-bg')
-        },
-        app: {
-            'bg-primary': getPickerColor('bg-primary'),
-            'bg-secondary': getPickerColor('bg-secondary'),
-            'text-primary': getPickerColor('text-primary'),
-            'text-secondary': getPickerColor('text-secondary'),
-            'border-color': getPickerColor('border-color'),
-            'hover-bg': getPickerColor('hover-bg'),
-            'active-bg': getPickerColor('active-bg'),
-            'shadow-color': getPickerColor('shadow-color'),
-            'header-bg': getPickerColor('header-bg'),
-            'footer-bg': getPickerColor('footer-bg')
-        }
-    };
+    const theme = collectPickerColors();
+    localStorage.setItem(CUSTOM_THEME_KEY, JSON.stringify(theme));
 
-    try {
-        // Im localStorage speichern
-        localStorage.setItem(CUSTOM_THEME_KEY, JSON.stringify(theme));
-
-        // Über IPC an den Main-Prozess senden
-        await window.api.invoke('save-custom-theme', theme);
-
-        // Theme auf 'custom' setzen
-        setTheme('custom');
-
-        showNotification('Custom-Theme erfolgreich gespeichert!', 'success');
-    } catch (err) {
-        console.error('Failed to save custom theme:', err);
-        showNotification('Fehler beim Speichern des Themes', 'error');
+    if (!window.api || typeof window.api.invoke !== 'function') {
+        throw new Error('Theme storage API is not available');
     }
+
+    await window.api.invoke('save-custom-theme', theme);
+    applyThemeVariables(theme);
+    window.api.send('update-cache', {
+        colorTheme: 'custom',
+        customTheme: theme
+    });
 }
 
 // Custom-Theme laden (für die Picker-Initialisierung)
@@ -205,7 +342,6 @@ async function loadCustomTheme() {
 }
 
 // In colorTheme.js - Custom-Theme UI
-class SimpleColorPicker {
     // ============================================================
     // Team Palette
     // ============================================================
@@ -1067,4 +1203,4 @@ function colorDistanceOklab(a, b) {
 }
 
 // Export für admin-form.js
-export { initCustomThemeUI, loadCustomTheme, saveCustomTheme, SimpleColorPicker };
+export { initCustomThemeUI, loadCustomTheme, saveCustomTheme };
