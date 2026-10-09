@@ -12,8 +12,8 @@ calendar-settings:
 🟣 4. 🚧 (auto remove available days off for employees depending an regular shedule ) 
 admin tools:
 admin tools.color:
-🟢5. ☐ custom color picker looses gradient when picking, roles
-🟡6. ☐ center table and picker in form
+✅ 5. ☐ custom color picker looses gradient when picking, roles
+🟡👀. ☐ center table and picker in form
 🟢7. 🚧 fix the tabulators
 🟡8. ☐ finish layout for calandar color customasation
 🟡9. 🚧 finish the layout for button and background  colors
