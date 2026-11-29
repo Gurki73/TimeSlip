@@ -1,0 +1,1124 @@
+<!--
+Das Regelwerk – von Easy bis Hell on Earth 🕷️
+
+Die Rule Engine ist der mächtigste Teil der Planung.
+
+Und genau deshalb gleich die wichtigste Information:
+
+Du musst keine Regeln eingeben.
+
+Die App funktioniert auch ohne eigenes Regelwerk wie eine klassische Mitarbeiter- und Urlaubsplanung mit Kalender und Arbeitszeiten.
+
+Das Regelwerk ist eine zusätzliche Hilfe, wenn du bei Entscheidungen nicht jedes Mal selbst alle Zusammenhänge prüfen möchtest.
+
+Besonders bei Urlaubsanträgen kann es helfen, schnell zu erkennen:
+
+„Diesen Urlaub kann ich wahrscheinlich problemlos genehmigen.“
+
+oder:
+
+„Hier sollte ich genauer hinschauen.“
+
+Lernziel 1: Regeln sind optional
+
+Du kannst die App zunächst ganz einfach verwenden:
+
+Öffnungszeiten festlegen
+Arbeitsabläufe definieren
+Aufgaben festlegen
+Mitarbeiter zuordnen
+regelmäßige Arbeitszeiten hinterlegen
+Urlaub und Abwesenheiten eintragen
+
+Damit kannst du bereits planen.
+
+Die Regeln kommen oben drauf.
+
+Sie sind besonders hilfreich, wenn dein Betrieb Anforderungen hat, die sich nicht einfach mit festen Arbeitszeiten oder Mitarbeiterzuordnungen beschreiben lassen.
+
+Die Rule Engine macht aus deiner Planung kein Pflichtprogramm. Sie macht sie intelligenter, wenn du sie brauchst.
+
+Lernziel 2: Was interessiert die Rule Engine überhaupt?
+
+Die Rule Engine interessiert sich nicht dafür, ob zwei Menschen im gleichen Betrieb arbeiten.
+
+Sie interessiert sich dafür, ob ihre Aufgaben voneinander abhängig sind.
+
+Der wichtigste Zusammenhang ist:
+
+Müssen bestimmte Aufgaben gleichzeitig, am gleichen Ort und innerhalb desselben Arbeitsablaufs besetzt sein?
+
+Beispiel: Rettungstaucher und Ersthelfer
+
+Ein Rettungstaucher kann eine bestimmte Aufgabe nur ausführen, wenn gleichzeitig ein Ersthelfer verfügbar ist.
+
+Dabei reicht es nicht, dass beide irgendwann am selben Tag arbeiten.
+
+Sie müssen:
+
+zur gleichen Zeit
+am erforderlichen Ort
+für den relevanten Arbeitsablauf
+
+gleichzeitig verfügbar sein.
+
+Genau solche Abhängigkeiten sind für die Rule Engine interessant.
+
+Was nicht automatisch eine Regel ist
+
+Nicht jede fachliche Beziehung muss als Regel hinterlegt werden.
+
+Zum Beispiel:
+
+„Bob ist Koch und Alice ist Kellnerin.“
+
+Das allein ist noch keine Regel.
+
+Auch:
+
+„Bob und Alice arbeiten im selben Betrieb.“
+
+ist keine Regel.
+
+Erst wenn aus der betrieblichen Realität eine Abhängigkeit für die gleichzeitige Besetzung entsteht, wird daraus eine Regel.
+
+Die Rule Engine plant keine sozialen Beziehungen. Sie prüft betriebliche Abhängigkeiten.
+ 
+
+# Kapitel 4: Regeln
+
+### Von einfachen Grenzen bis zur Hölle der Ausnahmen 🕷️
+
+Regeln sind das Herzstück der automatischen Planung.
+
+Sie beschreiben nicht, wie du einen einzelnen Plan von Hand erstellen möchtest, sondern welche Bedingungen dein Betrieb grundsätzlich erfüllen muss.
+
+Die Rule Engine ist dabei in vier Stufen aufgebaut:
+
+**Easy → Hardcore → Nightmare → Hell on Earth**
+
+Je höher die Stufe, desto mehr Zusammenhänge muss die App berücksichtigen.
+
+Keine Angst: Du musst nicht mit Level 4 anfangen. 😉
+
+---
+
+## Warum Warnungen nicht überall auftauchen sollten
+
+Eine gute Planung besteht nicht darin, **keine Warnungen** zu haben.
+
+Eine gute Planung besteht darin, dass die Warnungen, die angezeigt werden, **wirklich etwas bedeuten**.
+
+Stell dir vor, dein Plan zeigt jeden einzelnen Tag fünf Warnungen.
+
+Am Montag: 5 Warnungen.
+Am Dienstag: 5 Warnungen.
+Am Mittwoch: 5 Warnungen.
+Am Donnerstag: 5 Warnungen.
+
+Nach kurzer Zeit passiert etwas völlig Normales:
+
+**Du liest sie nicht mehr.**
+
+Das nennt man **Warning Fatigue**.
+
+Wenn Warnungen ständig auftreten, werden sie zu Hintergrundrauschen.
+
+Und genau das wollen wir vermeiden.
+
+> **Warnungen sollen kein Noise sein. Sie sollen Jump Scares sein. 🫣**
+
+Eine Warnung soll deine Aufmerksamkeit bekommen, weil sie ungewöhnlich, relevant oder tatsächlich problematisch ist.
+
+---
+
+# Ausnahmen reduzieren Warning Fatigue
+
+Dafür sind Ausnahmen besonders wichtig.
+
+Nehmen wir eine Regel:
+
+> **Jeden Tag müssen mindestens 2 Köche anwesend sein.**
+
+Wenn am Dienstag regelmäßig nur 1 Koch benötigt wird, könnte die App jeden Dienstag eine Warnung anzeigen.
+
+Technisch wäre das korrekt.
+
+Für den Nutzer wäre es aber nutzlos.
+
+Wenn der Nutzer weiß:
+
+> „Dienstags ist das bei uns normal.“
+
+dann sollte diese Situation nicht jeden Dienstag erneut als Problem erscheinen.
+
+Dafür gibt es Ausnahmen.
+
+Die Regel kann beispielsweise sagen:
+
+> **Mindestens 2 Köche – außer dienstags unter bestimmten Bedingungen.**
+
+Damit wird aus einem scheinbaren Fehler eine **bekannte und gewollte Situation**.
+
+Die Ausnahme ist also nicht nur ein Werkzeug, um komplizierte Regeln zu bauen.
+
+Sie ist auch ein Werkzeug, um **unnötige Warnungen zu verhindern**.
+
+---
+
+# Statistiken helfen ebenfalls
+
+Nicht jede Abweichung muss sofort eine Warnung auslösen.
+
+Manchmal ist viel interessanter, **wie häufig etwas passiert**.
+
+Beispiel:
+
+Eine bestimmte Aufgabe wird normalerweise durch einen Koch besetzt.
+
+Gelegentlich übernimmt ein Kellner diese Aufgabe über seine Aushilfsaufgabe.
+
+Ein einzelner solcher Einsatz ist möglicherweise völlig in Ordnung.
+
+Wenn das aber plötzlich **jeden zweiten Tag** passiert, wird es interessant.
+
+Dann stellt sich eine andere Frage:
+
+> **Ist diese Aushilfsaufgabe vielleicht längst eine normale Aufgabe geworden?**
+
+Statistiken können solche Muster sichtbar machen.
+
+Sie helfen dabei, zwischen:
+
+**„Das ist einmal passiert.“**
+
+und
+
+**„Das passiert ständig.“**
+
+zu unterscheiden.
+
+---
+
+## Wiederholende Warnungen sind ein Signal
+
+Besonders wichtig sind **wiederholende Warnungen**.
+
+Eine einzelne Warnung kann ein Sonderfall sein.
+
+Eine Warnung, die immer wieder auftaucht, kann dagegen auf ein strukturelles Problem hinweisen.
+
+Zum Beispiel:
+
+* Jeden Freitag fehlt ein Kellner.
+* Jeden Dienstag wird ein Koch als Kellner eingesetzt.
+* Jeden Monat überschreitet dieselbe Person regelmäßig eine Grenze.
+* Eine bestimmte Aufgabe kann fast nie vollständig besetzt werden.
+
+Dann ist die Frage nicht mehr:
+
+> **„Wie bekomme ich diese Warnung heute weg?“**
+
+Sondern:
+
+> **„Warum passiert das immer wieder?“**
+
+Vielleicht muss eine Rolle angepasst werden.
+
+Vielleicht braucht es einen weiteren Mitarbeiter.
+
+Vielleicht stimmt eine reguläre Arbeitszeit nicht.
+
+Vielleicht fehlt eine Regel.
+
+Oder vielleicht ist die Situation tatsächlich normal und sollte als Ausnahme definiert werden.
+
+---
+
+# Die Rule Engine soll dich nicht ständig anschreien
+
+Das Ziel ist deshalb nicht:
+
+> **So viele Warnungen wie möglich.**
+
+Das Ziel ist:
+
+> **Die richtigen Warnungen zum richtigen Zeitpunkt.**
+
+Eine gute Regel-Engine unterscheidet zwischen:
+
+### 🟢 Normal
+
+Alles entspricht den bekannten Regeln.
+
+**Keine Warnung notwendig.**
+
+### 🟡 Auffällig
+
+Etwas weicht vom Normalfall ab.
+
+**Beobachten oder prüfen.**
+
+### 🔴 Relevant
+
+Eine wichtige Bedingung wird verletzt oder ein echtes Planungsproblem entsteht.
+
+**Aufmerksamkeit erforderlich.**
+
+Und wenn dieselbe gelbe Situation immer wieder vorkommt, kann die Statistik irgendwann wichtiger sein als die einzelne Warnung.
+
+---
+
+# Eine Warnung sollte etwas auslösen
+
+Bevor du eine Regel anlegst, stelle dir deshalb eine einfache Frage:
+
+> **„Was möchte ich tun, wenn diese Regel verletzt wird?“**
+
+Wenn die Antwort lautet:
+
+> „Eigentlich nichts – das passiert jeden Dienstag.“
+
+dann brauchst du wahrscheinlich keine Warnung.
+
+Vielleicht brauchst du eine **Ausnahme**.
+
+Wenn die Antwort lautet:
+
+> „Dann muss ich einen anderen Mitarbeiter einsetzen.“
+
+dann ist die Regel sinnvoll.
+
+Wenn die Antwort lautet:
+
+> „Das passiert ständig. Ich muss meine Personalplanung ändern.“
+
+dann sollte zusätzlich die **Statistik** darauf aufmerksam machen.
+
+---
+
+# Der Unterschied zwischen Regel, Ausnahme und Statistik
+
+Diese drei Werkzeuge haben unterschiedliche Aufgaben:
+
+**Regel**
+→ Was muss normalerweise gelten?
+
+**Ausnahme**
+→ Wann ist es ausdrücklich in Ordnung, davon abzuweichen?
+
+**Statistik**
+→ Wie oft passiert diese Abweichung tatsächlich?
+
+Zusammen verhindern sie, dass die Rule Engine zu einem permanenten Alarmgerät wird.
+
+> **Regeln schützen den Betrieb.
+> Ausnahmen verhindern unnötige Warnungen.
+> Statistiken zeigen wiederkehrende Muster.**
+
+---
+
+# Und jetzt kommt die Spinne 🕷️
+
+Die Spinne ist deshalb nicht nur ein technischer Gag.
+
+Sie passt erstaunlich gut zum Konzept:
+
+Eine Spinne reagiert nicht auf jedes einzelne Staubkorn in ihrem Netz.
+
+Sie reagiert auf **Veränderungen und relevante Bewegungen**.
+
+Genau das soll auch deine Planung tun.
+
+Die Rule Engine kennt die Zusammenhänge.
+
+Der Solver versucht, daraus eine funktionierende Planung zu bauen.
+
+Die Warnungen zeigen dir nur die Stellen, an denen deine Aufmerksamkeit wirklich gebraucht wird.
+
+> **Die Spinne baut das Netz.
+> Der Solver findet den Weg.
+> Die Warnung sagt dir, wenn etwas hängen bleibt. 🕷️🕸️**
+
+
+
+### Von einfachen Grenzen bis zur Hölle der Ausnahmen 🕷️
+
+Regeln sind das Herzstück der automatischen Planung.
+
+Sie beschreiben nicht, **wie du einen einzelnen Plan erstellen möchtest**, sondern welche Bedingungen dein Betrieb grundsätzlich erfüllen muss.
+
+Die Rule Engine ist dabei in vier Stufen aufgebaut.
+
+Je höher die Stufe, desto mehr Zusammenhänge muss die App berücksichtigen.
+
+**Easy → Hardcore → Nightmare → Hell on Earth**
+
+Keine Angst: Du musst nicht mit Level 4 anfangen. 😉
+
+---
+
+# Level 1 – Easy 🟢
+
+## Limits
+
+Limits sind die einfachsten Regeln.
+
+Du gibst eine **feste Mindest- oder Höchstgrenze** vor.
+
+Zum Beispiel:
+
+> **Jeden Tag müssen mindestens 2 Köche anwesend sein.**
+
+Die App prüft jeden Tag:
+
+**Sind mindestens 2 Köche eingeplant?**
+
+Ja → alles in Ordnung.
+Nein → die Bedingung ist nicht erfüllt.
+
+### Beispiele
+
+* mindestens 2 Köche
+* maximal 1 Manager
+* mindestens 1 Ersthelfer
+* maximal 8 Mitarbeiter gleichzeitig
+
+Limits sind ideal, wenn eine Zahl einfach und eindeutig feststeht.
+
+> **Limit = Eine Zahl muss eingehalten werden.**
+
+---
+
+# Level 2 – Hardcore 🟠
+
+## Ratios
+
+Jetzt wird es interessanter.
+
+Bei einem Ratio hängt die benötigte Anzahl **von einer anderen Anzahl ab**.
+
+Zum Beispiel:
+
+> **Für jeden Koch müssen 2 Kellner anwesend sein.**
+
+Bei 2 Köchen werden also **4 Kellner** benötigt.
+
+Bei 3 Köchen werden **6 Kellner** benötigt.
+
+Die benötigte Anzahl ist nicht mehr fest – sie wird **dynamisch berechnet**.
+
+### Hier kommt der Solver ins Spiel
+
+Angenommen:
+
+* 2 Köche sind eingeplant
+* aber nur 3 Kellner
+
+Die App erkennt:
+
+**Es fehlen eigentlich Kellner.**
+
+Aber bevor sie einfach eine Warnung ausgibt, schaut der Solver genauer hin.
+
+Hat einer der Köche eine **Aushilfs- oder Notfallaufgabe „Kellner“**?
+
+Dann kann dieser Mitarbeiter neu zugeordnet werden.
+
+Aus:
+
+**2 Köche + 3 Kellner**
+
+wird beispielsweise:
+
+**1 Koch + 4 Kellner**
+
+Die Regel ist damit erfüllt, ohne dass eine zusätzliche Person benötigt wird.
+
+Das ist ein wichtiger Unterschied:
+
+> **Der Solver prüft nicht nur, ob eine Regel verletzt wird. Er versucht, eine mögliche Lösung zu finden.**
+
+### Beispiele
+
+* 1 Koch : 2 Kellner
+* 1 Ausbilder : 2 Azubis
+* 1 Arzt : 1 TMA
+* 1 Maschinenführer : 1 Helfer
+
+> **Ratio = Die benötigte Anzahl ergibt sich aus einer anderen Anzahl.**
+
+---
+
+# Level 3 – Nightmare 🔴
+
+## Ausnahmen
+
+Jetzt verlassen wir die Welt der einfachen Regeln.
+
+Eine Regel gilt – **außer wenn eine bestimmte Bedingung eintritt.**
+
+Zum Beispiel:
+
+> **Normalerweise müssen jeden Tag 2 Köche anwesend sein.
+> Dienstags reicht 1 Koch, wenn mehr als 7 Kellner anwesend sind.**
+
+Plötzlich muss die App mehrere Dinge gleichzeitig betrachten:
+
+1. Welcher Wochentag ist es?
+2. Wie viele Kellner sind eingeplant?
+3. Ist diese Zahl größer als 7?
+4. Welche Regel gilt unter diesen Bedingungen?
+5. Wie viele Köche werden jetzt tatsächlich benötigt?
+
+Die Regel ist also nicht mehr einfach:
+
+**„2 Köche“**
+
+sondern:
+
+**„2 Köche – außer wenn …“**
+
+Und genau hier beginnt das, was Menschen normalerweise intuitiv können, aber Tabellen nur schwer abbilden.
+
+### Warum das Nightmare heißt
+
+Weil Ausnahmen miteinander kombiniert werden können.
+
+Eine Ausnahme kann wiederum von einer anderen Bedingung abhängen.
+
+> **Ausnahmen machen Regeln mächtig – und komplex.**
+
+Deshalb sollte man sie bewusst einsetzen.
+
+---
+
+# Level 4 – Hell on Earth 🔥
+
+## Urlaubs- und Abwesenheitstypen
+
+Jetzt kommen Bedingungen ins Spiel, bei denen nicht nur zählt, **ob jemand fehlt**, sondern **warum**.
+
+Zum Beispiel:
+
+> **Es müssen immer 2 Köche anwesend sein – außer mehr als 1 Koch ist krankgeschrieben.**
+
+Ein normaler Urlaub ist dabei etwas anderes als eine Krankmeldung.
+
+Die App muss also unterscheiden können:
+
+**Koch A ist im Urlaub.**
+→ Die normale Besetzungsregel gilt weiterhin.
+
+**Koch A ist krankgeschrieben.**
+→ Eine andere Regel kann greifen.
+
+**Koch A und Koch B sind krankgeschrieben.**
+→ Die Mindestbesetzung kann unter bestimmten Bedingungen angepasst werden.
+
+Damit wird eine Abwesenheit selbst zu einem **Auslöser für andere Regeln**.
+
+Und genau hier wird die Rule Engine wirklich mächtig:
+
+> **Eine Information verändert, welche andere Regel gilt.**
+
+---
+
+# 🕷️ Was die Spinne damit eigentlich macht
+
+Vielleicht sieht die Rule Engine auf den ersten Blick kompliziert aus.
+
+Aber du musst keinen Graphen verstehen.
+
+Die Spinne 🕷️ steht für etwas Einfaches:
+
+**Sie verbindet Informationen miteinander.**
+
+Zum Beispiel:
+
+**Krankgeschrieben**
+↓
+**Ausnahme aktiv**
+↓
+**Mindestbesetzung ändert sich**
+↓
+**Solver berechnet neuen Plan**
+
+Oder:
+
+**Anzahl Köche**
+↓
+**Ratio**
+↓
+**benötigte Kellner**
+↓
+**Aushilfsaufgaben prüfen**
+↓
+**Mitarbeiter neu zuordnen**
+
+Die Spinne baut im Hintergrund das Netz der Zusammenhänge.
+
+Du musst nur die **betriebliche Regel** beschreiben.
+
+---
+
+# Die vier Level auf einen Blick
+
+| Level | Name                 | Was wird beschrieben?            | Beispiel                     |
+| ----- | -------------------- | -------------------------------- | ---------------------------- |
+| 1     | 🟢 **Easy**          | Feste Grenzen                    | Mind. 2 Köche                |
+| 2     | 🟠 **Hardcore**      | Dynamische Verhältnisse          | 1 Koch : 2 Kellner           |
+| 3     | 🔴 **Nightmare**     | Bedingungen und Ausnahmen        | 2 Köche, außer dienstags …   |
+| 4     | 🔥 **Hell on Earth** | Abwesenheiten als Regel-Auslöser | 2 Köche, außer mehrere krank |
+
+### Die wichtigste Idee
+
+**Du musst nicht selbst planen, wie die Regel umgesetzt wird.**
+
+Du sagst der App:
+
+> **„Das ist die Realität, die eingehalten werden muss.“**
+
+Die Rule Engine verbindet die Bedingungen.
+
+Der Solver sucht anschließend nach einer möglichen Lösung.
+
+Und wenn keine Lösung existiert, sagt dir die App nicht einfach:
+
+> ❌ „Fehler“
+
+sondern kann dir zeigen:
+
+> **„Unter diesen Bedingungen ist kein gültiger Plan möglich.“**
+
+Das ist der Punkt, an dem deine App mehr wird als eine Excel-Tabelle.
+
+> **Excel speichert deinen Plan.
+> Deine Rule Engine versteht, warum der Plan funktionieren muss.**
+
+
+Mögliche Kategorien
+Symbol	Bedeutung
+⚠️	Problem – eine wichtige Regel wird verletzt
+💡	Hinweis – etwas ist auffällig, aber nicht unbedingt problematisch
+💀	Noise / Spam – diese Regel erzeugt wahrscheinlich unnötige Warnungen
+
+-->
+
+<h2>📘 Kapitel 6: Das Regelwerk</h2>
+
+<div class="long">
+    <p><strong>Wozu überhaupt Regeln?</strong></p>
+    <p>Das Regelwerk dient einem einzigen, aber wichtigen Zweck: <strong>Es warnt</strong>. Regeln greifen
+        <em>nicht</em> automatisch in Planungen ein, sie verändern keine Schichtverteilungen und lehnen keine
+        Urlaubsanträge ab. Stattdessen geben sie kontextabhängig visuelles Feedback an drei Stellen:
+    </p>
+    <ul>
+        <li><strong>Beim Erstellen einer Regel</strong>, wenn sie widersprüchlich oder unmöglich ist.</li>
+        <li><strong>Beim Einreichen eines Urlaubsantrags</strong>, wenn der Antrag einen Regelverstoß auslösen würde.
+        </li>
+        <li><strong>Im Kalender</strong> auf Monats-, Wochen-, Tages- oder Schicht-Ebene.</li>
+    </ul>
+</div>
+
+<div class="tiny collapsable">
+    <p><strong>Warnsystem: Wo Regeln wirken</strong></p>
+    <ul>
+        <li><strong>Regel-Editor:</strong> Prüft sich selbst auf Widersprüche.</li>
+        <li><strong>Kalender:</strong> Zeigt Warnsymbole an Tagen, Wochen, Monaten oder Zeitfenstern.</li>
+        <li><strong>Urlaub:</strong> Prüft, ob ein Antrag zu einem Regelverstoß führen würde.</li>
+    </ul>
+</div>
+
+<div class="long">
+    <h3>⚙️ Aufbau der Regeln</h3>
+    <p>Regeln bestehen aus sogenannten <strong>Building Blocks</strong> in Tabellenform mit Dropdown-Menüs. Jede Zeile
+        bildet eine vollständige Regel, bestehend aus bis zu sechs Spalten:</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Spalte</th>
+                <th>Bedeutung</th>
+                <th>Pflichtfeld</th>
+                <th>Beispiele</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. Wiederholung</td>
+                <td>Wie oft etwas passieren soll</td>
+                <td>optional</td>
+                <td>nie, immer, 1×, min 2×</td>
+            </tr>
+            <tr>
+                <td>2. Zeitraum / Kontext</td>
+                <td>Wann oder in welchem Kontext</td>
+                <td>optional</td>
+                <td>Tag, Woche, Schulferien</td>
+            </tr>
+            <tr>
+                <td>3. Anzahl</td>
+                <td>Wie viele Personen</td>
+                <td><strong>Pflicht</strong></td>
+                <td>genau 3, min 4, max 2, ≥30%</td>
+            </tr>
+            <tr>
+                <td>4. Aufgaben / Rollen</td>
+                <td>Welche Rolle(n)</td>
+                <td><strong>Pflicht</strong></td>
+                <td>Köche, Empfang && Spüler</td>
+            </tr>
+            <tr>
+                <td>5. Bedingung</td>
+                <td>Status oder Verhältnis</td>
+                <td><strong>Pflicht</strong></td>
+                <td>anwesend, abwesend, braucht (Empfang)</td>
+            </tr>
+            <tr>
+                <td>6. Ausnahme / Modifikation</td>
+                <td>Erweiterungen oder Einschränkungen</td>
+                <td>optional</td>
+                <td>außer an Feiertagen, aber max 3</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="tiny collapsable">
+    <h4>📌 Beispielregeln</h4>
+    <ul>
+        <li><em>Immer mindestens 2 Empfangsmitarbeiter anwesend – außer an Feiertagen</em></li>
+        <li><em>Nie mehr als 3 Köche gleichzeitig an einem Tag</em></li>
+        <li><em>Mindestens 1 Person mit Empfang oder Telefonfähigkeiten jeden Sonntag</em></li>
+        <li><em>Während Schulferien mindestens 1 Aushilfe pro Schicht</em></li>
+        <li><em>Immer mehr Spüler als Barkeeper – außer freitags</em></li>
+    </ul>
+</div>
+
+<div class="long">
+    <h4>🧠 Tipps & Hinweise</h4>
+    <ul>
+        <li>Regeln gelten <strong>immer für Rollen</strong> – nicht für konkrete Mitarbeiter.</li>
+        <li>Regeln sind <strong>gleichberechtigt</strong> und kennen einander nicht.</li>
+        <li>Konflikte entstehen durch Unvereinbarkeit (z. B. zu wenig Personal).</li>
+        <li>Regeln verändern <strong>nicht automatisch</strong> die Planung.</li>
+        <li>Sie dienen rein der <strong>Frühwarnung</strong> – besonders hilfreich bei Urlaubsentscheidungen.</li>
+    </ul>
+</div>
+
+<div class="tiny">
+    <p><strong>Grenzen des Systems:</strong> Das Regelwerk ist ein Assistenzsystem – kein Ersatz für vorausschauende
+        Planung. Für komplexe Betriebslogiken oder Wechselschicht-Modelle braucht es ggf. zusätzliche Tools.</p>
+</div>
+
+<h3>ratio strategy matrix:</h3>
+<table border="1" cellpadding="8" cellspacing="0">
+    <tr>
+        <th></th>
+        <th>braucht<br><small>zwingt Zielperson</small></th>
+        <th>HELPS<br><small>unterstützt Zielperson</small></th>
+    </tr>
+    <tr>
+        <th>Aufgabe/ Gruppe</th>
+        <td>Auslastung</td>
+        <td>Kapazität</td>
+    </tr>
+    <tr>
+        <th>Alternative</th>
+        <td>Existenz</td>
+        <td>Aufsicht</td>
+    </tr>
+</table>
+
+<h2>Verhältnis- & Anwesenheitsregeln – Mentalmodell</h2>
+
+<strong>Oberste Direktive</strong><br>
+Flexible Verhältnis-Regeln dürfen <b>niemals gleichzeitig</b>
+<ul>
+    <li>das <b>untere Limit (Minimum)</b> und</li>
+    <li>das <b>obere Limit (Maximum)</b></li>
+</ul>
+verschieben.
+<br>
+<b>Jede Regelart berührt genau eine Grenze.</b>
+
+<hr>
+
+<h3>Grundachsen (wichtig zum Wieder-Einordnen)</h3>
+<ul>
+    <li><b>AND</b> → zählt Mengen / skaliert Verhältnisse</li>
+    <li><b>OR</b> → prüft Existenz (mindestens einer)</li>
+    <li><b>NEEDS</b> → verschiebt <b>Minimum</b></li>
+    <li><b>HELPS</b> → verschiebt <b>Maximum</b></li>
+</ul>
+
+<hr>
+
+<h3>Die 4 Arten flexibler Verhältnis-Regeln</h3>
+
+<ol>
+
+    <!-- 1 -->
+    <li>
+        <strong>Auslastung</strong> (AND + NEEDS)<br>
+        <em>nachfragegetriebenes Minimum</em>
+
+        <p>
+            Für eine bestimmte Anzahl Zielpersonen wird Unterstützung benötigt.
+        </p>
+
+        <p><b>Wirkung:</b></p>
+        <ul>
+            <li>✅ verschiebt <b>lowerLimit</b></li>
+            <li>❌ upperLimit bleibt unverändert</li>
+        </ul>
+
+        <p><b>Formel-Idee:</b></p>
+        <pre>
+min = ceil( subjects / ratio )
+        </pre>
+
+        <p><b>Beispiele (Gastronomie / Pflege):</b></p>
+        <ul>
+            <li>1 Koch braucht 2 Kellner
+                → mindestens doppelt so viele Kellner wie Köche
+            </li>
+            <li>3 Kellner + Lieferfahrer brauchen 1 Koch
+                → je 3 Servicekräfte mindestens 1 Koch
+            </li>
+            <li>10 Pflegekräfte → mindestens 1 Arzt</li>
+        </ul>
+
+        <p>
+            <i>Skaliert mit Arbeitslast.</i>
+        </p>
+    </li>
+
+    <!-- 2 -->
+    <li>
+        <strong>Kapazität</strong> (AND + HELPS)<br>
+        <em>angebotsgetriebenes Maximum</em>
+
+        <p>
+            Jede unterstützende Rolle kann nur eine begrenzte Anzahl Zielpersonen bedienen.
+        </p>
+
+        <p><b>Wirkung:</b></p>
+        <ul>
+            <li>❌ lowerLimit bleibt unverändert</li>
+            <li>✅ verschiebt <b>upperLimit</b></li>
+        </ul>
+
+        <p><b>Formel-Idee:</b></p>
+        <pre>
+max = supporters * capacity
+        </pre>
+
+        <p><b>Beispiele:</b></p>
+        <ul>
+            <li>1 Koch kann max. 4 Kellner unterstützen</li>
+            <li>1 Arzt betreut max. 10 Pflegekräfte</li>
+            <li>1 Ausbilder betreut max. 5 Azubis</li>
+        </ul>
+
+        <p>
+            <i>Skaliert mit verfügbarer Unterstützung.</i>
+        </p>
+    </li>
+
+    <!-- 3 -->
+    <li>
+        <strong>Existenzanforderung</strong> (OR + NEEDS)<br>
+        <em>(früher: „Presence“, bewusst umbenannt)</em>
+
+        <p>
+            Wenn irgendeine Zielrolle existiert, muss mindestens eine unterstützende Rolle existieren.
+        </p>
+
+        <p><b>Wirkung:</b></p>
+        <ul>
+            <li>✅ setzt ein <b>hartes Minimum</b> (meist 1)</li>
+            <li>❌ upperLimit bleibt unverändert</li>
+        </ul>
+
+        <p><b>Formel-Idee:</b></p>
+        <pre>
+if (sum(subjects) > 0)
+    min = required
+        </pre>
+
+        <p><b>Beispiele (Sicherheit / Ausbildung):</b></p>
+        <ul>
+            <li>Wenn Maschine läuft → mindestens 1 Ersthelfer</li>
+            <li>Wenn Labor aktiv → mindestens 1 Sicherheitsbeauftragter</li>
+            <li>Wenn Azubi anwesend → mindestens 1 Trainer</li>
+        </ul>
+
+        <p>
+            <b>Wichtig:</b><br>
+            Das ist <u>keine</u> Betreuungskapazität.<br>
+            Es ist eine <b>Existenz-Erlaubnis</b>.
+        </p>
+    </li>
+
+    <!-- 4 -->
+    <li>
+        <strong>Aufsicht / Supervision</strong> (OR + HELPS)<br>
+        <em>geteilter Unterstützer-Pool</em>
+
+        <p>
+            Jede der genannten Rollen kann Zielpersonen beaufsichtigen.
+        </p>
+
+        <p><b>Wirkung:</b></p>
+        <ul>
+            <li>❌ lowerLimit bleibt unverändert</li>
+            <li>✅ verschiebt <b>upperLimit</b></li>
+        </ul>
+
+        <p><b>Formel-Idee:</b></p>
+        <pre>
+max = sum(supervisors) * supervisionCapacity
+        </pre>
+
+        <p><b>Beispiele:</b></p>
+        <ul>
+            <li>Jeder Senior kann 5 Juniors betreuen</li>
+            <li>Jeder Arzt kann 10 Pflegekräfte überwachen</li>
+            <li>Jeder Ausbilder kann 3 Azubis beaufsichtigen</li>
+        </ul>
+
+        <p>
+            <i>Klassischer Ressourcen-Pool – mental am einfachsten.</i>
+        </p>
+    </li>
+
+</ol>
+
+<hr>
+<h3>Merksatz (für Sprint-Ende 😵‍💫)</h3>
+<ul>
+    <li><b>AND</b> zählt und skaliert</li>
+    <li><b>OR</b> triggert Existenz</li>
+    <li><b>NEEDS</b> verschiebt Minimum</li>
+    <li><b>HELPS</b> verschiebt Maximum</li>
+</ul>
+
+Nicht:
+
+„So funktioniert die Rule Engine.“
+
+Sondern:
+
+„Welche Regeln sollte ich überhaupt aufstellen – und warum?“
+
+Die UI ist nur das Werkzeug, mit dem diese Entscheidungen später umgesetzt werden.
+
+Der eigentliche Lerninhalt
+1. Warum gibt es überhaupt Regeln?
+
+Der Betrieb hat viele Dinge, die „normalerweise so sein sollten“. Die meisten davon müssen aber nicht als Regel erfasst
+werden.
+
+Die Rule Engine ist dafür da, betriebliche Grenzen sichtbar zu machen, wenn sie im Plan unterschritten oder
+überschritten werden.
+
+Sie soll nicht den Betrieb vollständig beschreiben und auch nicht jede Entscheidung automatisieren.
+
+2. Weniger Regeln sind meistens besser
+
+Ein gutes Regelwerk ist nicht das mit den meisten Regeln.
+
+Jede zusätzliche Regel macht das erlaubte Planungskorsett enger und kann zusätzliche Warnungen erzeugen. Deshalb sollte
+eine Regel nur aufgenommen werden, wenn ihre Verletzung tatsächlich relevant ist.
+
+Wenn eine Abweichung akzeptabel ist, braucht sie meistens keine Regel.
+
+3. Regeln beschreiben Absichten, nicht die Realität bis ins Detail
+
+Der Nutzer soll nicht versuchen, jede Situation seines Betriebs abzubilden.
+
+Beispiel:
+
+„Normalerweise brauchen wir einen Koch.“
+
+ist eine sinnvolle betriebliche Absicht.
+
+„Montag um 11:15 Uhr muss exakt Hans als Koch eingetragen sein.“
+
+ist eine konkrete Planung und gehört nicht in das allgemeine Regelwerk.
+
+Die Regel beschreibt was gebraucht wird, nicht wer genau an welcher Stelle stehen muss.
+
+4. Gib dem System Luft
+
+Eine Regel darf einen Spielraum enthalten.
+
+Statt:
+
+exakt 1 Koch
+
+kann sinnvoller sein:
+
+mindestens 1 Koch
+oder normalerweise ungefähr 1 Koch
+oder zwischen 1 und 2 Köche
+
+Je nachdem, was tatsächlich wichtig ist.
+
+Der Spielraum ermöglicht TimeSlip, unterschiedliche Mitarbeiter, Verfügbarkeiten und Vertretungen sinnvoll miteinander
+zu kombinieren.
+
+5. „Was passiert, wenn die Regel verletzt wird?“
+
+Das ist wahrscheinlich die wichtigste Frage im ganzen Kapitel.
+
+Vor dem Erstellen einer Regel sollte der Nutzer sich fragen:
+
+„Möchte ich dafür wirklich eine Warnung bekommen?“
+
+Wenn die Antwort nein ist, braucht es wahrscheinlich keine Regel.
+
+Damit verschiebt sich die Perspektive:
+
+Eine Regel existiert nicht, weil etwas wahr ist.
+Eine Regel existiert, weil eine Abweichung davon für mich relevant ist.
+
+6. Warnungen sind das eigentliche Ergebnis
+
+Der Nutzer baut Regeln nicht, um ein schönes Regelwerk zu besitzen.
+
+Er baut sie, um sinnvolle Warnungen zu bekommen.
+
+Zu wenige Regeln → wichtige Probleme bleiben unsichtbar.
+
+Zu viele Regeln → Warning Spam.
+
+Das Ziel liegt dazwischen:
+
+Die Warnungen sollen die Situationen hervorheben, bei denen der Nutzer tatsächlich hinschauen möchte.
+
+7. Deshalb: klein anfangen
+
+Die Empfehlung sollte ausdrücklich sein:
+
+Nicht versuchen, beim ersten Einrichten alle Regeln zu erstellen.
+
+Besser:
+
+Mit wenigen wichtigen Regeln starten.
+Den Betrieb mit TimeSlip planen.
+Warnungen beobachten.
+Prüfen, welche Warnungen wirklich relevant sind.
+Regeln lockern, zusammenfassen oder entfernen.
+Erst dann neue Regeln ergänzen.
+
+Das Regelwerk darf mit dem Betrieb lernen.
+
+8. Die Simulation hilft beim Lernen
+
+Die Simulation und Heatmap passen perfekt in dieses Konzept, ohne dass man erklären muss, wie Solver oder Rule Engine
+intern funktionieren.
+
+Der Nutzer kann eine Regel verändern und sehen:
+
+Was würde sich dadurch an meinen Warnungen ändern?
+
+Damit kann er ausprobieren:
+
+Wird eine wichtige Warnung beseitigt?
+Erzeuge ich plötzlich sehr viele neue Warnungen?
+Ist die Regel vielleicht zu eng?
+Ist sie überhaupt notwendig?
+
+Das macht Regelpflege nachvollziehbar, ohne dem Nutzer die Maschine erklären zu müssen.
+
+9. Manche Dinge brauchen bewusst keine Regel
+
+Das ist wichtig, weil Nutzer sonst glauben:
+
+„Wenn TimeSlip das wissen kann, muss ich es konfigurieren.“
+
+Nein.
+
+Wenn im Notfall jeder die Spülmaschine bedienen kann, muss daraus keine komplizierte Vertretungsregel entstehen.
+
+Vielleicht ist:
+
+„Normalerweise ein Tellerwäscher“
+
+sinnvoll.
+
+Vielleicht ist sogar gar keine Regel besser.
+
+Der Nutzer entscheidet, ob eine Abweichung eine Warnung wert ist.
+
+10. Vorgeschlagene Regeln sind etwas anderes
+
+Bei bestimmten betrieblichen oder sicherheitsrelevanten Abhängigkeiten sollte TimeSlip den Nutzer nicht mit der Frage
+allein lassen, ob er überhaupt eine Regel braucht.
+
+Beispiele:
+
+Azubi braucht geeignete Aufsicht.
+Azubi nicht in bestimmten unzulässigen Situationen.
+Maschinenbetrieb benötigt notwendige Qualifikation bzw. Sicherheitsbesetzung.
+Bestimmte Tätigkeiten benötigen zeitgleich bestimmte andere Rollen.
+
+Hier kann TimeSlip vorgefertigte Regeln empfehlen oder bereitstellen.
+
+Das ist nicht dasselbe wie den Nutzer mit 50 frei konfigurierbaren Regeln zu erschlagen.
+
+11. Zeitgleich ist wichtiger als „irgendwann an diesem Tag“
+
+Viele Regeln existieren wegen gleichzeitiger Zusammenarbeit.
+
+Nicht:
+
+„Es gibt heute einen Koch und einen Kellner.“
+
+sondern:
+
+„Wenn diese Arbeit gleichzeitig stattfindet, müssen die dafür notwendigen Fähigkeiten gleichzeitig vorhanden sein.“
+
+Darum sind Beispiele wie
+
+Koch ↔ Kellner
+Arzt ↔ TMA
+Maschinenführer ↔ Ersthelfer
+Azubi ↔ Ausbilder
+
+so wertvoll.
+
+Sie erklären den Sinn des Regelwerks besser als jede UI-Erklärung.
+
+12. Anwesenheit ist nicht gleich Einsatzort
+
+Auch hier sollte die Hilfe das mentale Modell vermitteln, statt technische Begriffe zu erklären.
+
+Urlaub und Krankheit sind nicht die einzigen Gründe, warum jemand für eine bestimmte Regel nicht verfügbar ist.
+
+Auch:
+
+Berufsschule
+Homeoffice
+Dienstreise
+
+können die Verfügbarkeit verändern.
+
+Und umgekehrt ist ein Mitarbeiter nicht automatisch „unverfügbar“, nur weil er einen Teil seiner Arbeit außerhalb des
+Restaurants verbringt.
+
+Der Lieferfahrer kann weiterhin im Dienst sein, obwohl er 75 % seiner Zeit unterwegs ist.
+
+Das sind genau die Fälle, bei denen ein zu einfaches Regelverständnis zu falschen Regeln führt.
+
+Damit wäre die Leitidee des gesamten Kapitels eigentlich:
+
+Die Rule Engine ist kein Werkzeug, um deinen Betrieb möglichst genau zu beschreiben.
+Sie ist ein Werkzeug, um wichtige Abweichungen von deinem gewünschten Normalbetrieb sichtbar zu machen.
+
+Und der zweite Satz:
+
+Je weniger und besser gewählte Regeln du brauchst, desto nützlicher werden deine Warnungen.
