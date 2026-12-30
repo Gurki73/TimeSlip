@@ -164,7 +164,8 @@ export function parseCSV(data) {
     return roles;
 }
 
-export async function saveRoleData(api) {
+export async function saveRoleData(api, rolesToSave = allRoles) {
+    allRoles = rolesToSave;
     const csvHeader = 'name,colorIndex,emoji';
     const csvContent = [
         csvHeader,
@@ -172,9 +173,10 @@ export async function saveRoleData(api) {
     ].join('\n');
 
     try {
-        const savedPath = await saveFile(api, folderPath, 'role.csv', csvContent);
+        return await saveFile(api, folderPath, 'role.csv', csvContent);
     } catch (err) {
         console.error('✗ Error saving role data:', err);
+        throw err;
     }
 }
 

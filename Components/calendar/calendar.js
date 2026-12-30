@@ -1346,6 +1346,9 @@ function getEmployeesForShift(type, day, index, monthRequests, options = {}) {
       ? isInOffice
       : (localStorage.getItem('presenceState') !== 'false'))
     : true;
+  const targetDate = options?.targetDate instanceof Date
+    ? options.targetDate
+    : new Date(currentYear, currentMonthIndex, day);
 
   calendarEmployees.sort((a, b) => {
     if (a.mainRoleIndex < b.mainRoleIndex) return -1;
@@ -1354,6 +1357,8 @@ function getEmployeesForShift(type, day, index, monthRequests, options = {}) {
   });
 
   calendarEmployees.forEach(employee => {
+    if (!isEmployeeEmployedOnDate(employee, targetDate)) return;
+
     const employeeShiftRaw = employee.workDays[index] || 'never';
     const employeeShift = String(employeeShiftRaw).trim().toLowerCase();
 
@@ -1377,6 +1382,36 @@ function getEmployeesForShift(type, day, index, monthRequests, options = {}) {
   });
 
   return results;
+}
+
+function isEmployeeEmployedOnDate(employee, targetDate) {
+  if (!(targetDate instanceof Date) || Number.isNaN(targetDate.getTime())) return false;
+
+  const parseEmploymentDate = (value) => {
+    if (!value) return null;
+
+    const match = String(value).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!match) {
+      const parsed = new Date(value);
+      if (Number.isNaN(parsed.getTime())) return null;
+      return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+    }
+
+    return new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  };
+
+  const startDate = parseEmploymentDate(employee.startDate);
+  const endDate = parseEmploymentDate(employee.endDate);
+  const normalizedTarget = new Date(
+    targetDate.getFullYear(),
+    targetDate.getMonth(),
+    targetDate.getDate()
+  );
+
+  if (startDate && normalizedTarget < startDate) return false;
+  if (endDate && normalizedTarget > endDate) return false;
+
+  return true;
 }
 
 function addEmployeeToAttendance(attendance, employee) {

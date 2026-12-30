@@ -1428,8 +1428,12 @@ function getNormalizedRoleOptions() {
   (cachedRoles || []).forEach((role) => {
     const idx = getRoleColorIndex(role);
     if (idx < 0) return;
+
+    const name = getRoleDisplayName(role);
+    if (!name || name === '?') return;
+
     byIndex.set(idx, {
-      name: getRoleDisplayName(role),
+      name,
       emoji: getRoleDisplayEmoji(role),
       colorIndex: idx
     });
@@ -1438,18 +1442,18 @@ function getNormalizedRoleOptions() {
   const all = [];
   for (let idx = 0; idx <= 13; idx++) {
     const fromData = byIndex.get(idx) || {};
-    const fallbackName =
-      idx === 0 ? 'Keine'
-        : idx === 13 ? 'Azubi'
-          : `Aufgabe ${idx}`;
-    const fallbackEmoji =
-      idx === 0 ? '🚫'
-        : idx === 13 ? '✏️'
-          : '🧩';
+    if (!fromData.name) continue;
 
-    const safeName = fromData.name && fromData.name !== '?' ? fromData.name : fallbackName;
-    const safeEmoji = fromData.emoji || fallbackEmoji;
-    all.push({ name: safeName, emoji: safeEmoji, colorIndex: idx });
+    if (idx === 0) {
+      all.push({ name: 'Keine', emoji: '🚫', colorIndex: 0 });
+      continue;
+    }
+
+    all.push({
+      name: fromData.name,
+      emoji: fromData.emoji || '🧩',
+      colorIndex: idx
+    });
   }
 
   return all;

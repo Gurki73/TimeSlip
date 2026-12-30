@@ -7,7 +7,7 @@ import { createDataModeToggle } from '../../../js/Utils/DataMode-select.js';
 import { createSaveButton } from '../../../js/Utils/saveButton.js';
 import { loadEmojiData, normalizeEmojiData } from '../../../js/loader/custom-loader.js';
 
-let roleChanges = Array(12).fill(false);
+let roleChanges = [];
 const roleEmojis = ["🛠️", "📚", "💻",];
 let api;
 let roleFormRoles = [];
@@ -137,16 +137,17 @@ function setApi(passedApi) {
   if (!api) console.error("⚠️ Api was not passed to role-form2.js");
 }
 
-function storeAllRoles() {
-  const dirtyRoles = roleFormRoles.filter((role, idx) => roleChanges[idx]);
+async function storeAllRoles() {
+  const dirtyRoles = roleFormRoles.filter((_, idx) => roleChanges[idx]);
 
-  saveRoleData(api, dirtyRoles)
-    .then(() => {
-      console.log(`✓ Saved ${dirtyRoles.length} modified roles`);
-    })
-    .catch(err => console.error("✗ Failed to save roles:", err));
-
-  saveButtonHeader?.setState('clean');
+  try {
+    await saveRoleData(api, roleFormRoles);
+    console.log(`✓ Saved ${dirtyRoles.length} modified roles`);
+    roleChanges.fill(false);
+  } catch (err) {
+    console.error("✗ Failed to save roles:", err);
+    throw err;
+  }
 }
 
 async function loadInitialData(api) {
@@ -264,6 +265,12 @@ function addEventListeners(roleDiv, roleIndex) {
   const nameInput = roleDiv.querySelector('.name-role');
   const freshInput = resetAndBind(nameInput, 'keydown', (event) => handleRoleInputKeydown(event, roleIndex));
   if (freshInput) {
+    freshInput.addEventListener('input', () => {
+      processRoleInput(roleIndex);
+      markRoleAsChanged(roleIndex);
+      updateRoleButtonsVisibility(roleIndex);
+    });
+
     freshInput.addEventListener('focus', (event) => {
       if (event.target.value === '?') event.target.value = '';
     });
